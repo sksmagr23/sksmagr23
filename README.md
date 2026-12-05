@@ -106,7 +106,7 @@
 </div>
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=sksmagr23&bg_color=0D1117&color=01fa02&line=01fa02&point=01fa02&hide_border=true" />
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=sksmagr23&theme=github-compact&point=01fa02&area=true&hide_border=true&days=50&height=430&hide_title=true" />
 </div>
 
 ---
