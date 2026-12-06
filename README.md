@@ -87,7 +87,7 @@
 
 > **Total solved across these 3 platforms: 1,740** (platform totals may include duplicate problems).
 
-<sub>Last synced: 2026-11-29 00:45 UTC · Source: Codolio API.</sub>
+<sub>Last synced: 2026-12-06 00:44 UTC · Source: Codolio API.</sub>
 <!-- CODOLIO_STATS_END -->
 
 </div>
