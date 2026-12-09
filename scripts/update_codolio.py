@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import requests
 
 API_URL = os.environ.get("CODOLIO_URL", "https://api.codolio.com/user")
-TOKEN = os.environ["CODOLIO_TOKEN"]
+TOKEN = os.environ.get("CODOLIO_TOKEN", "")
 README_PATH = "README.md"
 
 START = "<!-- CODOLIO_STATS_START -->"
@@ -23,6 +23,14 @@ PLATFORM_LINKS = {
 }
 
 
+CODECHEF_BADGE_TIERS = ("diamond", "platinum", "gold", "silver", "bronze")
+CODECHEF_BADGE_PRIORITY = (
+    "problem solver",
+    "daily streak",
+    "contest contender",
+)
+
+
 def safe_int(value):
     """Convert nullable API values to integers safely."""
     try:
@@ -31,7 +39,67 @@ def safe_int(value):
         return 0
 
 
+def get_leetcode_badges(profile, limit=4):
+    """Return top notable LeetCode badges."""
+    badges = (profile.get("badgeStats") or {}).get("badgeList") or []
+    preferred_terms = ("Knight", "365 Days", "200 Days", "SQL 50")
+    notable = []
+
+    for badge in badges:
+        name = (badge.get("displayName") or badge.get("name") or "").strip()
+        if name and any(term.lower() in name.lower() for term in preferred_terms):
+            if name not in notable:
+                notable.append(name)
+
+    return notable[:limit]
+
+
+def get_codechef_badges(profile, limit=3):
+    """Return top best CodeChef badges ranked by tier (Diamond > Gold > ...)."""
+    badges = (profile.get("badgeStats") or {}).get("badgeList") or []
+    ranked = []
+
+    for index, badge in enumerate(badges):
+        # CodeChef puts the badge title in `name` and description in `displayName`.
+        name = (badge.get("name") or badge.get("displayName") or "").strip()
+        if not name:
+            continue
+
+        lower_name = name.lower()
+        lower_icon = (badge.get("icon") or "").lower()
+
+        tier_rank = len(CODECHEF_BADGE_TIERS)
+        for idx, tier in enumerate(CODECHEF_BADGE_TIERS):
+            if tier in lower_name or f"/{tier}." in lower_icon:
+                tier_rank = idx
+                break
+
+        category_rank = len(CODECHEF_BADGE_PRIORITY)
+        for idx, category in enumerate(CODECHEF_BADGE_PRIORITY):
+            if category in lower_name:
+                category_rank = idx
+                break
+
+        ranked.append((tier_rank, category_rank, index, name))
+
+    ranked.sort(key=lambda item: (item[0], item[1], item[2]))
+
+    # Prefer Gold and above; fall back to highest available badges if none qualify.
+    top_tier = [item for item in ranked if item[0] <= CODECHEF_BADGE_TIERS.index("gold")]
+    selected = top_tier if top_tier else ranked[:2]
+
+    notable = []
+    for _, _, _, name in selected:
+        if name not in notable:
+            notable.append(name)
+
+    return notable[:limit]
+
+
 def fetch_codolio_data():
+    if not TOKEN:
+        raise RuntimeError("CODOLIO_TOKEN environment variable is required.")
+
     headers = {
         "Authorization": f"Bearer {TOKEN}",
         "Accept": "application/json",
@@ -135,44 +203,28 @@ def build_stats_markdown(payload):
             f"{' · '.join(highlights) if highlights else '—'} |"
         )
 
-    # LeetCode difficulty split is shown separately because the API supplies
-    # Easy/Medium/Hard counts for this profile.
-    leetcode = platform_data.get("leetcode")
-    if leetcode:
-        lines += [
-            "",
-            "#### LeetCode · Problem Breakdown",
-            "",
-            "| Easy | Medium | Hard | Total |",
-            "|---:|---:|---:|---:|",
-            f"| {leetcode['easy']:,} | {leetcode['medium']:,} | "
-            f"{leetcode['hard']:,} | **{leetcode['solved']:,}** |",
-        ]
+    badge_lines = []
 
-        leetcode_profile = selected_profiles.get("leetcode", {})
-        badges = (
-            (leetcode_profile.get("badgeStats") or {}).get("badgeList") or []
-        )
-        notable_badges = []
-        preferred_terms = ("Knight", "365 Days", "200 Days", "SQL 50")
+    if platform_data.get("leetcode"):
+        leetcode_badges = get_leetcode_badges(selected_profiles.get("leetcode", {}))
+        if leetcode_badges:
+            badge_lines.append(
+                "**LeetCode badges:** "
+                + " · ".join(f"`{name}`" for name in leetcode_badges)
+            )
 
-        for badge in badges:
-            name = badge.get("displayName") or badge.get("name")
-            if name and any(term.lower() in name.lower() for term in preferred_terms):
-                if name not in notable_badges:
-                    notable_badges.append(name)
+    if platform_data.get("codechef"):
+        codechef_badges = get_codechef_badges(selected_profiles.get("codechef", {}))
+        if codechef_badges:
+            badge_lines.append(
+                "**CodeChef badges:** "
+                + " · ".join(f"`{name}`" for name in codechef_badges)
+            )
 
-        if notable_badges:
-            lines += [
-                "",
-                "**Notable badges:** "
-                + " · ".join(f"`{name}`" for name in notable_badges[:4]),
-            ]
+    if badge_lines:
+        lines += ["", "<br>\n".join(badge_lines)]
 
     lines += [
-        "",
-        f"> **Total solved across these 3 platforms: {combined_solved:,}** "
-        "(platform totals may include duplicate problems).",
         "",
         f"<sub>Last synced: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} "
         "· Source: Codolio API.</sub>",
