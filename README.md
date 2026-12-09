@@ -73,21 +73,14 @@
 
 | Platform | Problems Solved | Current Rating | Best Rating | Highlights |
 |:---|---:|---:|---:|:---|
-| [LeetCode](https://leetcode.com/algofire24/) | **815** | `1909` | `1909` | **Knight** · 52-day max streak |
-| [CodeChef](https://www.codechef.com/users/algofire24) | **670** | `1488` | `1488` | 2-star · DSA rating `1888` |
-| [GeeksforGeeks](https://www.geeksforgeeks.org/user/algofire24/) | **255** | — | — | — |
+| [LeetCode](https://leetcode.com/algofire24/) | **819** | `1909` | `1909` | **Knight** · 52-day max streak |
+| [CodeChef](https://www.codechef.com/users/algofire24) | **670** | `1490` | `1490` | 2-star · DSA rating `1888` |
+| [GeeksforGeeks](https://www.geeksforgeeks.org/user/algofire24/) | **256** | — | — | — |
 
-#### LeetCode · Problem Breakdown
+**LeetCode badges:** `Knight` · `365 Days Badge` · `200 Days Badge 2026` · `Top SQL 50`<br>
+**CodeChef badges:** `Problem Solver - Gold Badge` · `Daily Streak - Gold Badge`
 
-| Easy | Medium | Hard | Total |
-|---:|---:|---:|---:|
-| 306 | 435 | 74 | **815** |
-
-**Notable badges:** `Knight` · `365 Days Badge` · `200 Days Badge 2026` · `Top SQL 50`
-
-> **Total solved across these 3 platforms: 1,740** (platform totals may include duplicate problems).
-
-<sub>Last synced: 2026-12-06 00:44 UTC · Source: Codolio API.</sub>
+<sub>Last synced: 2026-12-09 04:27 UTC · Source: Codolio API.</sub>
 <!-- CODOLIO_STATS_END -->
 
 </div>
