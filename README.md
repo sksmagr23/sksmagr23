@@ -1,23 +1,6 @@
 <div align="center">
-  <img src="./assets/banner.png" width="100%" alt="banner" />
+  <img src="./assets/banner.gif" width="100%" alt="Saksham Agrawal Banner" />
 </div>
-
-### [ aboutme.json ]
----
-
-```json
-{
-  "name": "Saksham Agrawal",
-  "college": "IIT BHU",
-  "location": "Varanasi, India",
-  "Programming": ["JS", "C++", "Python", "Go"],
-  "AI Tools": ["Antigravity", "Cursor", "ChatGPT", "Gemini"],
-  "Hobbies": ["Gaming", "Cricket"],
-  "openToWork": true,
-  "quickLearner": true,
-  "caffeineLevel": "High ☕"
-}
-```
 
 <div>
 <a href="https://linkedin.com/in/saksham-agrawal-a10387286" target="_blank">
