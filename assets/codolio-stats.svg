@@ -1,0 +1,139 @@
+<svg width="780" height="334" viewBox="0 0 780 334" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titleId descId">
+  <title id="titleId">Saksham Agrawal&#x27;s Coding Stats</title>
+  <desc id="descId">Total solved: 1,745 problems across LeetCode, CodeChef, and GeeksforGeeks.</desc>
+  <style>
+    .header {
+      font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
+      fill: #01fa02;
+    }
+    .sub-header {
+      font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif;
+      fill: #8B949E;
+    }
+    .col-head {
+      font: 600 10.5px 'Segoe UI', Ubuntu, Sans-Serif;
+      fill: #8B949E;
+      letter-spacing: 0.6px;
+    }
+    .stat {
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif;
+      fill: #01fa02;
+    }
+    .val {
+      font: 700 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif;
+      fill: #01fa02;
+    }
+    .muted-val {
+      font: 400 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif;
+      fill: #8B949E;
+    }
+    .highlight {
+      font: 400 12.5px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif;
+      fill: #79ff97;
+    }
+    .ring-num {
+      font: 800 22px 'Segoe UI', Ubuntu, Sans-Serif;
+      fill: #01fa02;
+    }
+    .ring-sub {
+      font: 600 9.5px 'Segoe UI', Ubuntu, Sans-Serif;
+      fill: #79ff97;
+      letter-spacing: 1.2px;
+    }
+    .ring-label {
+      font: 600 13.5px 'Segoe UI', Ubuntu, Sans-Serif;
+      fill: #01fa02;
+    }
+    .ring-caption {
+      font: 400 11.5px 'Segoe UI', Ubuntu, Sans-Serif;
+      fill: #8B949E;
+    }
+    .badge-group {
+      font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif;
+      fill: #8B949E;
+    }
+    .badge-pill {
+      font: 600 11.5px 'Segoe UI', Ubuntu, Sans-Serif;
+      fill: #01fa02;
+    }
+    .footer {
+      font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif;
+      fill: #8B949E;
+    }
+  </style>
+
+  <defs>
+    <clipPath id="progressBarClip">
+      <rect x="26" y="54" width="488" height="9" rx="4.5" />
+    </clipPath>
+  </defs>
+
+  <rect width="780" height="334" rx="4.5" fill="#0D1117" />
+
+  <text x="26" y="34" class="header">Saksham Agrawal&#x27;s Coding Stats</text>
+  <text x="754" y="33" text-anchor="end" class="sub-header">Codolio · @sksmagr</text>
+
+  <rect x="26" y="54" width="488" height="9" rx="4.5" fill="#161B22" />
+  <g clip-path="url(#progressBarClip)">
+    <rect x="26.00" y="54" width="229.04" height="9" fill="#FFA116" />
+    <rect x="255.04" y="54" width="187.37" height="9" fill="#38BDF8" />
+    <rect x="442.41" y="54" width="71.59" height="9" fill="#01FA02" />
+  </g>
+
+  <text x="46" y="84" class="col-head">PLATFORM</text>
+  <text x="232" y="84" text-anchor="end" class="col-head">SOLVED</text>
+  <text x="312" y="84" text-anchor="end" class="col-head">RATING</text>
+  <text x="334" y="84" class="col-head">HIGHLIGHTS</text>
+  <line x1="26" y1="92" x2="514" y2="92" stroke="#01fa02" stroke-opacity="0.18" stroke-width="1" />
+
+  <g>
+    <circle cx="33" cy="113" r="4.5" fill="#FFA116" />
+    <text x="46" y="118" class="stat">LeetCode</text>
+    <text x="232" y="118" text-anchor="end" class="val">819</text>
+    <text x="312" y="118" text-anchor="end" class="val">1909</text>
+    <text x="334" y="118" class="highlight">Knight · 52d max streak</text>
+  </g>
+  <g>
+    <circle cx="33" cy="149" r="4.5" fill="#38BDF8" />
+    <text x="46" y="154" class="stat">CodeChef</text>
+    <text x="232" y="154" text-anchor="end" class="val">670</text>
+    <text x="312" y="154" text-anchor="end" class="val">1490</text>
+    <text x="334" y="154" class="highlight">2★ · DSA 1888</text>
+  </g>
+  <g>
+    <circle cx="33" cy="185" r="4.5" fill="#01FA02" />
+    <text x="46" y="190" class="stat">GeeksforGeeks</text>
+    <text x="232" y="190" text-anchor="end" class="val">256</text>
+    <text x="312" y="190" text-anchor="end" class="muted-val">—</text>
+    <text x="334" y="190" class="highlight">73E · 152M · 18H</text>
+  </g>
+
+  <line x1="540" y1="54" x2="540" y2="202" stroke="#01fa02" stroke-opacity="0.7" stroke-width="1" />
+
+  <circle cx="656" cy="114" r="44" stroke="#01fa02" stroke-opacity="0.2" stroke-width="6" fill="none" />
+  <circle cx="656" cy="114" r="44" stroke="#01fa02" stroke-opacity="0.9" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="35.25" transform="rotate(-90 656 114)" fill="none" />
+  <text x="656" y="117" text-anchor="middle" class="ring-num">1,745</text>
+  <text x="656" y="134" text-anchor="middle" class="ring-sub">SOLVED</text>
+  <text x="656" y="182" text-anchor="middle" class="ring-label">Total Problems Solved</text>
+  <text x="656" y="200" text-anchor="middle" class="ring-caption">LC 47% · CC 38% · GFG 15%</text>
+
+  <line x1="26" y1="224" x2="754" y2="224" stroke="#01fa02" stroke-opacity="0.22" stroke-width="1" />
+  <circle cx="33" cy="252" r="3.5" fill="#FFA116" />
+  <text x="44" y="256" class="badge-group">LeetCode</text>
+  <rect x="122.0" y="240" width="56.1" height="24" rx="12" fill="#161B22" stroke="#01fa02" stroke-opacity="0.4" stroke-width="1" />
+  <text x="150.1" y="256" text-anchor="middle" class="badge-pill">Knight</text>
+  <rect x="186.1" y="240" width="109.0" height="24" rx="12" fill="#161B22" stroke="#01fa02" stroke-opacity="0.4" stroke-width="1" />
+  <text x="240.6" y="256" text-anchor="middle" class="badge-pill">365 Days Badge</text>
+  <rect x="303.1" y="240" width="139.6" height="24" rx="12" fill="#161B22" stroke="#01fa02" stroke-opacity="0.4" stroke-width="1" />
+  <text x="372.9" y="256" text-anchor="middle" class="badge-pill">200 Days Badge 2026</text>
+  <rect x="450.7" y="240" width="86.0" height="24" rx="12" fill="#161B22" stroke="#01fa02" stroke-opacity="0.4" stroke-width="1" />
+  <text x="493.7" y="256" text-anchor="middle" class="badge-pill">Top SQL 50</text>
+  <circle cx="33" cy="286" r="3.5" fill="#38BDF8" />
+  <text x="44" y="290" class="badge-group">CodeChef</text>
+  <rect x="122.0" y="274" width="182.9" height="24" rx="12" fill="#161B22" stroke="#01fa02" stroke-opacity="0.4" stroke-width="1" />
+  <text x="213.4" y="290" text-anchor="middle" class="badge-pill">Problem Solver - Gold Badge</text>
+  <rect x="312.9" y="274" width="164.7" height="24" rx="12" fill="#161B22" stroke="#01fa02" stroke-opacity="0.4" stroke-width="1" />
+  <text x="395.2" y="290" text-anchor="middle" class="badge-pill">Daily Streak - Gold Badge</text>
+
+  <text x="754" y="324" text-anchor="end" class="footer">Last synced: 2026-12-09 05:34 UTC · Source: Codolio API</text>
+</svg>

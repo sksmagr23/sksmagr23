@@ -68,19 +68,11 @@
 
 <!-- CODOLIO_STATS_START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/CODOLIO-LIVE%20CODING%20STATS-000000?style=for-the-badge&logo=codeforces&logoColor=01fa02" alt="Codolio live coding stats" />
+  <a href="https://codolio.com/profile/sksmagr" target="_blank">
+    <img src="./assets/codolio-stats.svg" alt="Saksham Agrawal's Coding Stats" />
+  </a>
 </p>
-
-| Platform | Problems Solved | Current Rating | Best Rating | Highlights |
-|:---|---:|---:|---:|:---|
-| [LeetCode](https://leetcode.com/algofire24/) | **819** | `1909` | `1909` | **Knight** · 52-day max streak |
-| [CodeChef](https://www.codechef.com/users/algofire24) | **670** | `1490` | `1490` | 2-star · DSA rating `1888` |
-| [GeeksforGeeks](https://www.geeksforgeeks.org/user/algofire24/) | **256** | — | — | — |
-
-**LeetCode badges:** `Knight` · `365 Days Badge` · `200 Days Badge 2026` · `Top SQL 50`<br>
-**CodeChef badges:** `Problem Solver - Gold Badge` · `Daily Streak - Gold Badge`
-
-<sub>Last synced: 2026-12-09 04:27 UTC · Source: Codolio API.</sub>
+<p align="center"><sub><a href="https://leetcode.com/algofire24/" target="_blank">LeetCode</a> · <a href="https://www.codechef.com/users/algofire24" target="_blank">CodeChef</a> · <a href="https://www.geeksforgeeks.org/user/algofire24/" target="_blank">GeeksforGeeks</a></sub></p>
 <!-- CODOLIO_STATS_END -->
 
 </div>
@@ -99,7 +91,7 @@
 </div>
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=sksmagr23&theme=github-compact&point=01fa02&area=true&hide_border=true&days=50&height=430&hide_title=true" />
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=sksmagr23&theme=github-compact&point=01fa02&area=true&hide_border=true&days=50&height=430" />
 </div>
 
 ---
