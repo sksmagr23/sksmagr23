@@ -76,8 +76,8 @@
   <rect x="26" y="54" width="488" height="9" rx="4.5" fill="#161B22" />
   <g clip-path="url(#progressBarClip)">
     <rect x="26.00" y="54" width="229.04" height="9" fill="#FFA116" />
-    <rect x="255.04" y="54" width="187.37" height="9" fill="#38BDF8" />
-    <rect x="442.41" y="54" width="71.59" height="9" fill="#01FA02" />
+    <rect x="255.04" y="54" width="187.37" height="9" fill="#512e18" />
+    <rect x="442.41" y="54" width="71.59" height="9" fill="#2f8d46" />
   </g>
 
   <text x="46" y="84" class="col-head">PLATFORM</text>
@@ -94,14 +94,14 @@
     <text x="334" y="118" class="highlight">Knight · 52d max streak</text>
   </g>
   <g>
-    <circle cx="33" cy="149" r="4.5" fill="#38BDF8" />
+    <circle cx="33" cy="149" r="4.5" fill="#512e18" />
     <text x="46" y="154" class="stat">CodeChef</text>
     <text x="232" y="154" text-anchor="end" class="val">670</text>
     <text x="312" y="154" text-anchor="end" class="val">1490</text>
     <text x="334" y="154" class="highlight">2★ · DSA 1888</text>
   </g>
   <g>
-    <circle cx="33" cy="185" r="4.5" fill="#01FA02" />
+    <circle cx="33" cy="185" r="4.5" fill="#2f8d46" />
     <text x="46" y="190" class="stat">GeeksforGeeks</text>
     <text x="232" y="190" text-anchor="end" class="val">256</text>
     <text x="312" y="190" text-anchor="end" class="muted-val">—</text>
@@ -128,7 +128,7 @@
   <text x="372.9" y="256" text-anchor="middle" class="badge-pill">200 Days Badge 2026</text>
   <rect x="450.7" y="240" width="86.0" height="24" rx="12" fill="#161B22" stroke="#01fa02" stroke-opacity="0.4" stroke-width="1" />
   <text x="493.7" y="256" text-anchor="middle" class="badge-pill">Top SQL 50</text>
-  <circle cx="33" cy="286" r="3.5" fill="#38BDF8" />
+  <circle cx="33" cy="286" r="3.5" fill="#512e18" />
   <text x="44" y="290" class="badge-group">CodeChef</text>
   <rect x="122.0" y="274" width="182.9" height="24" rx="12" fill="#161B22" stroke="#01fa02" stroke-opacity="0.4" stroke-width="1" />
   <text x="213.4" y="290" text-anchor="middle" class="badge-pill">Problem Solver - Gold Badge</text>

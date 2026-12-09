@@ -22,19 +22,19 @@ PLATFORM_META = {
     "leetcode": {
         "label": "LeetCode",
         "url": "https://leetcode.com/algofire24/",
-        "color": "#FFA116",
+        "color": "#ffa116",
         "short": "LC",
     },
     "codechef": {
         "label": "CodeChef",
         "url": "https://www.codechef.com/users/algofire24",
-        "color": "#38BDF8",
+        "color": "#512e18",
         "short": "CC",
     },
     "geeksforgeeks": {
         "label": "GeeksforGeeks",
         "url": "https://www.geeksforgeeks.org/user/algofire24/",
-        "color": "#01FA02",
+        "color": "#2f8d46",
         "short": "GFG",
     },
 }
