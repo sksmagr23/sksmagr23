@@ -28,6 +28,7 @@ jobs:
         env:
           CODOLIO_URL: https://api.codolio.com/user
           CODOLIO_TOKEN: ${{ secrets.CODOLIO_TOKEN }}
+          GFG_CODING_SCORE: ${{ secrets.GFG_CODING_SCORE }}
         run: python scripts/update_codolio.py
 
       - name: Commit README changes

@@ -183,9 +183,6 @@ def extract_stats(payload):
         solved = safe_int(questions.get("totalQuestionCounts"))
         combined_solved += solved
 
-        easy = safe_int(questions.get("easyQuestionCounts"))
-        medium = safe_int(questions.get("mediumQuestionCounts"))
-        hard = safe_int(questions.get("hardQuestionCounts"))
         rating = user.get("currentRating")
         max_rating = user.get("maxRating")
         stars = safe_int(user.get("stars"))
@@ -206,10 +203,11 @@ def extract_stats(payload):
             if dsa_rating is not None:
                 highlights.append(f"DSA {dsa_rating}")
         elif platform == "geeksforgeeks":
+            gfg_coding_score = os.environ.get("GFG_CODING_SCORE", "").strip()
+            if gfg_coding_score:
+                highlights.append(f"Coding Score {gfg_coding_score}")
             if active_days is not None:
                 highlights.append(f"{active_days} active days")
-            elif any((easy, medium, hard)):
-                highlights.append(f"{easy}E · {medium}M · {hard}H")
 
         platforms.append(
             {
