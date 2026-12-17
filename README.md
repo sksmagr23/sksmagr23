@@ -47,7 +47,7 @@
 <div align="center">
   <img src="https://github-stats-extended.vercel.app/api?username=sksmagr23&theme=dark&show_icons=true&hide_border=true&count_private=true&bg_color=0D1117&title_color=01fa02&text_color=01fa02" />
   
-  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=sksmagr23&layout=compact&langs_count=8&theme=dark&hide_border=true&bg_color=0D1117&title_color=01fa02&text_color=01fa02&exclude_repo=webdev-practice&hide=scss,html" />
+  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=sksmagr23&layout=compact&langs_count=8&theme=dark&hide_border=true&bg_color=0D1117&title_color=01fa02&text_color=01fa02&exclude_repo=webdev-practice&hide=scss,html,ejs,shell,solidity" />
 </div>
 
 <div align="center">
