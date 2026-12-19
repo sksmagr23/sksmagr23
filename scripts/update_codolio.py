@@ -12,6 +12,40 @@ API_URL = os.environ.get("CODOLIO_URL", "https://api.codolio.com/user")
 TOKEN = os.environ.get("CODOLIO_TOKEN", "")
 README_PATH = "README.md"
 SVG_PATH = "assets/codolio-stats.svg"
+SVG_LIGHT_PATH = "assets/codolio-stats-light.svg"
+
+THEMES = {
+    "dark": {
+        "bg": "#0D1117",
+        "surface": "#161B22",
+        "accent": "#58A6FF",
+        "highlight": "#79C0FF",
+        "muted": "#8B949E",
+        "text": "#C9D1D9",
+        "border": None,
+        "row_rule_opacity": "0.18",
+        "divider_opacity": "0.7",
+        "ring_track_opacity": "0.2",
+        "ring_fill_opacity": "0.95",
+        "badge_rule_opacity": "0.22",
+        "badge_stroke_opacity": "0.4",
+    },
+    "light": {
+        "bg": "#FFFFFF",
+        "surface": "#F6F8FA",
+        "accent": "#0969DA",
+        "highlight": "#0550AE",
+        "muted": "#57606A",
+        "text": "#1F2328",
+        "border": "#D0D7DE",
+        "row_rule_opacity": "0.18",
+        "divider_opacity": "0.45",
+        "ring_track_opacity": "0.18",
+        "ring_fill_opacity": "0.95",
+        "badge_rule_opacity": "0.2",
+        "badge_stroke_opacity": "0.35",
+    },
+}
 
 START = "<!-- CODOLIO_STATS_START -->"
 END = "<!-- CODOLIO_STATS_END -->"
@@ -247,8 +281,12 @@ def extract_stats(payload):
     }
 
 
-def build_stats_svg(payload, synced_at=None):
-    """Render a dark #0D1117 / neon #01FA02 SVG card matching GitHub Analytics."""
+def build_stats_svg(payload, synced_at=None, theme="dark"):
+    """Render a blue-accented SVG card matching GitHub dark or light mode."""
+    if theme not in THEMES:
+        raise ValueError(f"Unsupported theme: {theme}")
+    palette = THEMES[theme]
+
     stats = extract_stats(payload)
     platforms = stats["platforms"]
     combined_solved = stats["combined_solved"]
@@ -339,7 +377,8 @@ def build_stats_svg(payload, synced_at=None):
     if badge_groups:
         badge_svg.append(
             f'  <line x1="26" y1="{base_height}" x2="{width - 26}" '
-            f'y2="{base_height}" stroke="#01fa02" stroke-opacity="0.22" stroke-width="1" />'
+            f'y2="{base_height}" stroke="{palette["accent"]}" '
+            f'stroke-opacity="{palette["badge_rule_opacity"]}" stroke-width="1" />'
         )
         for g_idx, (group_name, group_color, names) in enumerate(badge_groups):
             pill_y = base_height + 16 + g_idx * 34
@@ -360,14 +399,24 @@ def build_stats_svg(payload, synced_at=None):
                 pill_cx = pill_x + pill_w / 2.0
                 badge_svg.append(
                     f'  <rect x="{pill_x:.1f}" y="{pill_y}" width="{pill_w:.1f}" '
-                    f'height="24" rx="12" fill="#161B22" stroke="#01fa02" '
-                    f'stroke-opacity="0.4" stroke-width="1" />'
+                    f'height="24" rx="12" fill="{palette["surface"]}" stroke="{palette["accent"]}" '
+                    f'stroke-opacity="{palette["badge_stroke_opacity"]}" stroke-width="1" />'
                 )
                 badge_svg.append(
                     f'  <text x="{pill_cx:.1f}" y="{text_y}" text-anchor="middle" '
                     f'class="badge-pill">{html.escape(name)}</text>'
                 )
                 pill_x += pill_w + 8.0
+
+    if palette["border"]:
+        bg_rect = (
+            f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" '
+            f'rx="4.5" fill="{palette["bg"]}" stroke="{palette["border"]}" stroke-width="1" />'
+        )
+    else:
+        bg_rect = (
+            f'  <rect width="{width}" height="{height}" rx="4.5" fill="{palette["bg"]}" />'
+        )
 
     footer_y = height - 10
     svg = f"""<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titleId descId">
@@ -376,61 +425,61 @@ def build_stats_svg(payload, synced_at=None):
   <style>
     .header {{
       font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #01fa02;
+      fill: {palette['accent']};
     }}
     .sub-header {{
       font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #8B949E;
+      fill: {palette['muted']};
     }}
     .col-head {{
       font: 600 10.5px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #8B949E;
+      fill: {palette['muted']};
       letter-spacing: 0.6px;
     }}
     .stat {{
       font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif;
-      fill: #01fa02;
+      fill: {palette['text']};
     }}
     .val {{
       font: 700 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif;
-      fill: #01fa02;
+      fill: {palette['accent']};
     }}
     .muted-val {{
       font: 400 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif;
-      fill: #8B949E;
+      fill: {palette['muted']};
     }}
     .highlight {{
       font: 400 12.5px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif;
-      fill: #79ff97;
+      fill: {palette['highlight']};
     }}
     .ring-num {{
       font: 800 22px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #01fa02;
+      fill: {palette['accent']};
     }}
     .ring-sub {{
       font: 600 9.5px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #79ff97;
+      fill: {palette['highlight']};
       letter-spacing: 1.2px;
     }}
     .ring-label {{
       font: 600 13.5px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #01fa02;
+      fill: {palette['accent']};
     }}
     .ring-caption {{
       font: 400 11.5px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #8B949E;
+      fill: {palette['muted']};
     }}
     .badge-group {{
       font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #8B949E;
+      fill: {palette['muted']};
     }}
     .badge-pill {{
       font: 600 11.5px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #01fa02;
+      fill: {palette['accent']};
     }}
     .footer {{
       font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #8B949E;
+      fill: {palette['muted']};
     }}
   </style>
 
@@ -440,12 +489,12 @@ def build_stats_svg(payload, synced_at=None):
     </clipPath>
   </defs>
 
-  <rect width="{width}" height="{height}" rx="4.5" fill="#0D1117" />
+{bg_rect}
 
   <text x="26" y="34" class="header">{title}</text>
   <text x="{width - 26}" y="33" text-anchor="end" class="sub-header">{header_right}</text>
 
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" fill="#161B22" />
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" fill="{palette['surface']}" />
   <g clip-path="url(#progressBarClip)">
 {chr(10).join(bar_segments)}
   </g>
@@ -454,14 +503,14 @@ def build_stats_svg(payload, synced_at=None):
   <text x="232" y="84" text-anchor="end" class="col-head">SOLVED</text>
   <text x="312" y="84" text-anchor="end" class="col-head">RATING</text>
   <text x="334" y="84" class="col-head">HIGHLIGHTS</text>
-  <line x1="26" y1="92" x2="514" y2="92" stroke="#01fa02" stroke-opacity="0.18" stroke-width="1" />
+  <line x1="26" y1="92" x2="514" y2="92" stroke="{palette['accent']}" stroke-opacity="{palette['row_rule_opacity']}" stroke-width="1" />
 
 {chr(10).join(row_svg)}
 
-  <line x1="540" y1="54" x2="540" y2="202" stroke="#01fa02" stroke-opacity="0.7" stroke-width="1" />
+  <line x1="540" y1="54" x2="540" y2="202" stroke="{palette['accent']}" stroke-opacity="{palette['divider_opacity']}" stroke-width="1" />
 
-  <circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" stroke="#01fa02" stroke-opacity="0.2" stroke-width="6" fill="none" />
-  <circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" stroke="#01fa02" stroke-opacity="0.9" stroke-width="6" stroke-linecap="round" stroke-dasharray="{circumference:.2f}" stroke-dashoffset="{dash_offset:.2f}" transform="rotate(-90 {ring_cx} {ring_cy})" fill="none" />
+  <circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" stroke="{palette['accent']}" stroke-opacity="{palette['ring_track_opacity']}" stroke-width="6" fill="none" />
+  <circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" stroke="{palette['accent']}" stroke-opacity="{palette['ring_fill_opacity']}" stroke-width="6" stroke-linecap="round" stroke-dasharray="{circumference:.2f}" stroke-dashoffset="{dash_offset:.2f}" transform="rotate(-90 {ring_cx} {ring_cy})" fill="none" />
   <text x="{ring_cx}" y="{ring_cy + 3}" text-anchor="middle" class="ring-num">{combined_solved:,}</text>
   <text x="{ring_cx}" y="{ring_cy + 20}" text-anchor="middle" class="ring-sub">SOLVED</text>
   <text x="{ring_cx}" y="182" text-anchor="middle" class="ring-label">Total Problems Solved</text>
@@ -493,7 +542,11 @@ def build_stats_markdown(payload):
     lines = [
         '<p align="center">',
         f'  <a href="{codolio_url}" target="_blank">',
-        f'    <img src="./{SVG_PATH}" alt="{stats["full_name"]}\'s Coding Stats" />',
+        "    <picture>",
+        f'      <source media="(prefers-color-scheme: dark)" srcset="./{SVG_PATH}" />',
+        f'      <source media="(prefers-color-scheme: light)" srcset="./{SVG_LIGHT_PATH}" />',
+        f'      <img src="./{SVG_PATH}" alt="{stats["full_name"]}\'s Coding Stats" />',
+        "    </picture>",
         "  </a>",
         "</p>",
     ]
@@ -505,8 +558,8 @@ def build_stats_markdown(payload):
     return "\n".join(lines)
 
 
-def write_svg(svg_content):
-    svg_file = Path(SVG_PATH)
+def write_svg(svg_content, path=SVG_PATH):
+    svg_file = Path(path)
     svg_file.parent.mkdir(parents=True, exist_ok=True)
 
     existing = (
@@ -514,9 +567,9 @@ def write_svg(svg_content):
     )
     if existing != svg_content:
         svg_file.write_text(svg_content, encoding="utf-8")
-        print(f"{SVG_PATH} updated.")
+        print(f"{path} updated.")
     else:
-        print(f"{SVG_PATH} is already up to date.")
+        print(f"{path} is already up to date.")
 
 
 def update_readme(markdown):
@@ -566,8 +619,11 @@ if __name__ == "__main__":
     else:
         api_data = fetch_codolio_data()
 
-    svg_markup = build_stats_svg(api_data)
-    write_svg(svg_markup)
+    svg_dark = build_stats_svg(api_data, theme="dark")
+    write_svg(svg_dark, SVG_PATH)
+
+    svg_light = build_stats_svg(api_data, theme="light")
+    write_svg(svg_light, SVG_LIGHT_PATH)
 
     stats_markdown = build_stats_markdown(api_data)
     update_readme(stats_markdown)

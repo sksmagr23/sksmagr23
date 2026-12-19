@@ -4,7 +4,7 @@
   <style>
     .header {
       font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #01fa02;
+      fill: #58A6FF;
     }
     .sub-header {
       font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -12,7 +12,7 @@
     }
     .col-title {
       font: 600 11.5px 'Segoe UI', Ubuntu, Sans-Serif;
-      fill: #01fa02;
+      fill: #58A6FF;
       letter-spacing: 0.7px;
     }
     .col-count {
@@ -35,7 +35,7 @@
   <circle cx="42" cy="16" r="4" fill="#FFA116" />
   <text x="53" y="20" class="col-title">LANGUAGES</text>
   <text x="233" y="20" text-anchor="end" class="col-count">08</text>
-  <line x1="37" y1="29" x2="233" y2="29" stroke="#01fa02" stroke-opacity="0.18" stroke-width="1" />
+  <line x1="37" y1="29" x2="233" y2="29" stroke="#58A6FF" stroke-opacity="0.18" stroke-width="1" />
 
   <svg x="37.00" y="44.00" width="196" height="94.27" viewBox="0 0 1156 556">
 <g transform="translate(0, 0)">
@@ -80,13 +80,13 @@
         </g>
   </svg>
 
-  <line x1="251" y1="10" x2="251" y2="142" stroke="#01fa02" stroke-opacity="0.65" stroke-width="1" />
+  <line x1="251" y1="10" x2="251" y2="142" stroke="#58A6FF" stroke-opacity="0.65" stroke-width="1" />
 
   <!-- Column 2: Technologies -->
   <circle cx="272" cy="16" r="4" fill="#38BDF8" />
   <text x="283" y="20" class="col-title">TECHNOLOGIES</text>
   <text x="513" y="20" text-anchor="end" class="col-count">10</text>
-  <line x1="267" y1="29" x2="513" y2="29" stroke="#01fa02" stroke-opacity="0.18" stroke-width="1" />
+  <line x1="267" y1="29" x2="513" y2="29" stroke="#58A6FF" stroke-opacity="0.18" stroke-width="1" />
 
   <svg x="266.57" y="44.00" width="246.87" height="43.40" viewBox="0 0 1456 256">
 <g transform="translate(0, 0)">
@@ -148,13 +148,13 @@
   </g>
 
 
-  <line x1="529" y1="10" x2="529" y2="142" stroke="#01fa02" stroke-opacity="0.65" stroke-width="1" />
+  <line x1="529" y1="10" x2="529" y2="142" stroke="#58A6FF" stroke-opacity="0.65" stroke-width="1" />
 
   <!-- Column 3: Tools & Databases -->
-  <circle cx="552" cy="16" r="4" fill="#01FA02" />
+  <circle cx="552" cy="16" r="4" fill="#58A6FF" />
   <text x="563" y="20" class="col-title">TOOLS &amp; DBS</text>
   <text x="743" y="20" text-anchor="end" class="col-count">08</text>
-  <line x1="547" y1="29" x2="743" y2="29" stroke="#01fa02" stroke-opacity="0.18" stroke-width="1" />
+  <line x1="547" y1="29" x2="743" y2="29" stroke="#58A6FF" stroke-opacity="0.18" stroke-width="1" />
 
   <svg x="547.00" y="44.00" width="196" height="94.27" viewBox="0 0 1156 556">
 <g transform="translate(0, 0)">
